@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASANZO - Pure Veg Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    
+    <style>
+        /* Custom Styles to complement Tailwind */
+        body {
+            background-color: #090357;
+            color: #F3F4F6;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page { display: none; animation: fadeIn 0.6s ease-out; }
+        .page.active { display: block; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #daa520, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0460; }
+        ::-webkit-scrollbar-thumb { background: #b8860b; border-radius: 10px; }
+        
+        .hamburger-line { transition: all 0.3s ease; }
+        .hamburger.open .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open .hamburger-line:nth-child(2) { opacity: 0; }
+        .hamburger.open .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <button id="back-button" onclick="showPage('home-page')" class="hidden fixed top-20 left-4 z-50 bg-white/20 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center shadow-lg hover:bg-white/30 transition-colors">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+    </button>
+
+    <nav style="background-color: #090357;" class="text-white shadow-lg fixed w-full top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <img src="https://i.postimg.cc/wjD1Y7Tw/499604901-17897783331207267-3577413173246275276-n.jpg" alt="Asanzo Logo" class="w-10 h-10 rounded-full">
+                    <span class="text-2xl font-bold text-yellow-400">ASANZO</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showPage('home-page')" class="nav-link hover:text-yellow-400 transition-colors">Home</a>
+                    <a href="#" onclick="showPage('menu-page')" class="nav-link hover:text-yellow-400 transition-colors">Menu</a>
+                    <a href="#" onclick="accessDashboard()" class="nav-link hover:text-yellow-400 transition-colors">Dashboard</a>
+                    <a href="#" onclick="scrollToContact()" class="nav-link hover:text-yellow-400 transition-colors">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white hamburger p-2 space-y-1.5">
+                        <div class="w-6 h-0.5 bg-white hamburger-line"></div><div class="w-6 h-0.5 bg-white hamburger-line"></div><div class="w-6 h-0.5 bg-white hamburger-line"></div>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#" onclick="showPage('home-page'); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Home</a>
+                <a href="#" onclick="showPage('menu-page'); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Menu</a>
+                <a href="#" onclick="accessDashboard(); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Dashboard</a>
+                <a href="#" onclick="scrollToContact(); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="home-page" class="page active">
+            <section class="min-h-screen flex items-center justify-center text-white relative overflow-hidden" style="background: linear-gradient(rgba(9,3,87,0.9), rgba(9,3,87,0.9)), url('https://i.imgur.com/6X2p7jD.jpeg'); background-size: cover; background-position: center;"><div class="absolute inset-0 bg-[#090357] opacity-80"></div><div class="text-center px-4 relative z-10"><div class="relative inline-block mb-8">
+                <div class="w-32 h-32 mx-auto rounded-full flex items-center justify-center shadow-2xl border-4 border-white/20 overflow-hidden">
+                    <img src="https://i.postimg.cc/wjD1Y7Tw/499604901-17897783331207267-3577413173246275276-n.jpg" alt="Asanzo Logo" class="w-full h-full object-cover">
+                </div>
+            </div><h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-wider"><span class="gradient-text">ASANZO</span></h1><p class="text-xl md:text-3xl mb-4 text-yellow-200 font-light tracking-wide">NICE FOOD NICE MOOD</p><p class="text-lg md:text-xl mb-12 text-gray-300 font-light italic">Pure Veg Restaurant | A Unit of Narmada Jackson</p><button onclick="showPage('menu-page')" class="group relative px-10 py-4 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black rounded-full text-lg font-semibold hover:scale-105 transition-all duration-300 shadow-2xl">EXPLORE MENU</button></div></section>
+            <section class="py-24" style="background-color: #0a0460;"><div class="max-w-7xl mx-auto px-4"><h2 class="text-5xl md:text-6xl font-bold mb-16 text-center gradient-text">OUR LEGACY</h2><div class="grid md:grid-cols-2 gap-16 items-center"><div class="space-y-8"><h3 class="text-3xl font-bold text-yellow-400">CULINARY EXCELLENCE SINCE 2014</h3><p class="text-lg text-gray-300 leading-relaxed">Founded with a vision to redefine fine dining, Asanzo has been crafting extraordinary culinary experiences for a decade.</p><div class="grid grid-cols-3 gap-6 pt-8 text-center"><div><div class="text-4xl font-bold text-yellow-400">10+</div><div class="text-sm text-gray-400">Years Excellence</div></div><div><div class="text-4xl font-bold text-yellow-400">15K+</div><div class="text-sm text-gray-400">Happy Guests</div></div><div><div class="text-4xl font-bold text-yellow-400">50+</div><div class="text-sm text-gray-400">Menu Items</div></div></div></div><div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+                <img src="https://i.postimg.cc/pXbZf57Q/ey-Jid-WNr-ZXQi-Oi-J1d-GEta-W1h-Z2-Vz-Iiwia2-V5-Ijoic-Gxh-Y2-Vfa-W1n-L3l-CQk-R2-ZE1-BUkt-XTG5-KMGpua-Wxza0-Ei-LCJl-ZGl0cy-I6ey-Jy.webp" alt="Asanzo Dining Experience" class="w-full h-full object-cover">
+            </div></div></div></section>
+            <section class="py-24"><div class="max-w-7xl mx-auto px-4"><h2 class="text-5xl md:text-6xl font-bold mb-16 text-center gradient-text">GOOGLE REVIEWS</h2><div class="grid md:grid-cols-3 gap-8"><div class="p-8 rounded-2xl border border-yellow-400/20" style="background: linear-gradient(135deg, #0a0460, #090357);"><div class="flex items-center mb-4"><div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-black font-bold text-lg mr-4">RS</div><div><p class="font-bold text-white">Rajesh Sharma</p><p class="text-yellow-400 text-sm">Google Reviewer</p></div></div><p class="text-gray-200 italic">"Excellent food quality and taste. The ambiance is perfect for family dining."</p></div><div class="p-8 rounded-2xl border border-yellow-400/20" style="background: linear-gradient(135deg, #0a0460, #090357);"><div class="flex items-center mb-4"><div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-black font-bold text-lg mr-4">PG</div><div><p class="font-bold text-white">Priya Gupta</p><p class="text-yellow-400 text-sm">Google Reviewer</p></div></div><p class="text-gray-200 italic">"Amazing vegetarian restaurant in Jabalpur! The food is delicious and the service is outstanding."</p></div><div class="p-8 rounded-2xl border border-yellow-400/20" style="background: linear-gradient(135deg, #0a0460, #090357);"><div class="flex items-center mb-4"><div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-black font-bold text-lg mr-4">AK</div><div><p class="font-bold text-white">Amit Kumar</p><p class="text-yellow-400 text-sm">Google Reviewer</p></div></div><p class="text-gray-200 italic">"Best pure vegetarian restaurant in the area! Great taste, clean environment, and reasonable prices."</p></div></div></div></section>
+            <section id="contact-section" class="py-20 bg-[#0a0460]"><div class="max-w-6xl mx-auto px-4 text-center"><h2 class="text-4xl font-bold mb-12 gradient-text">Contact Us</h2><div class="grid md:grid-cols-3 gap-8"><div class="bg-gray-800 p-8 rounded-lg"><div class="text-yellow-400 text-4xl mb-4">📍</div><h3 class="text-xl font-bold mb-2">Location</h3><p class="text-gray-300">5W8H+GC7, Wright Town<br>Jabalpur, MP 482002</p></div><div class="bg-gray-800 p-8 rounded-lg"><div class="text-yellow-400 text-4xl mb-4">📞</div><h3 class="text-xl font-bold mb-2">Phone</h3><p class="text-gray-300">088188 03444</p></div><div class="bg-gray-800 p-8 rounded-lg"><div class="text-yellow-400 text-4xl mb-4">🕒</div><h3 class="text-xl font-bold mb-2">Hours</h3><p class="text-gray-300">Mon-Sun<br>11:00 AM - 10:00 PM</p></div></div></div></section>
+        </div>
+
+        <div id="menu-page" class="page pt-20" style="min-height: 100vh;"><div class="max-w-7xl mx-auto px-4 py-8"><h1 class="text-4xl font-bold text-center mb-12 gradient-text">Our Menu</h1><div class="mb-8 flex flex-wrap justify-center gap-2" id="menu-category-buttons"></div><div id="menu-items-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div></div></div>
+        <div id="dashboard-page" class="page pt-20" style="min-height: 100vh;"></div>
+    </main>
+    
+    <footer class="text-center py-8 text-gray-400 text-sm">
+        <p>&copy; 2025 Asanzo Restaurant</p>
+        <button onclick="forceResetData()" class="text-xs text-gray-500 hover:text-red-500 mt-4">Reset Website Data</button>
+    </footer>
+
+    <div id="floating-cart" class="fixed bottom-[-100px] left-1/2 -translate-x-1/2 z-50 transition-all duration-300"><div class="bg-green-600 text-white px-6 py-3 rounded-full shadow-lg flex items-center space-x-4"><span class="font-bold">🛒</span><span id="cart-count">0 items</span><div class="border-l border-white/20 pl-4"><span id="cart-total" class="font-bold">₹0</span></div><button onclick="viewOrderModal()" class="bg-white text-green-600 px-4 py-1.5 rounded-full text-sm font-bold hover:bg-gray-200 transition-colors">View Order</button></div></div>
+    <div id="modal-container" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4"></div>
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASANZO - Pure Veg Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    
+    <style>
+        /* Custom Styles to complement Tailwind */
+        body {
+            background-color: #090357;
+            color: #F3F4F6;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page { display: none; animation: fadeIn 0.6s ease-out; }
+        .page.active { display: block; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #daa520, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0460; }
+        ::-webkit-scrollbar-thumb { background: #b8860b; border-radius: 10px; }
+        
+        .hamburger-line { transition: all 0.3s ease; }
+        .hamburger.open .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open .hamburger-line:nth-child(2) { opacity: 0; }
+        .hamburger.open .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <button id="back-button" onclick="showPage('home-page')" class="hidden fixed top-20 left-4 z-50 bg-white/20 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center shadow-lg hover:bg-white/30 transition-colors">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+    </button>
+
+    <nav style="background-color: #090357;" class="text-white shadow-lg fixed w-full top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <img src="https://i.postimg.cc/wjD1Y7Tw/499604901-17897783331207267-3577413173246275276-n.jpg" alt="Asanzo Logo" class="w-10 h-10 rounded-full">
+                    <span class="text-2xl font-bold text-yellow-400">ASANZO</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showPage('home-page')" class="nav-link hover:text-yellow-400 transition-colors">Home</a>
+                    <a href="#" onclick="showPage('menu-page')" class="nav-link hover:text-yellow-400 transition-colors">Menu</a>
+                    <a href="#" onclick="accessDashboard()" class="nav-link hover:text-yellow-400 transition-colors">Dashboard</a>
+                    <a href="#" onclick="scrollToContact()" class="nav-link hover:text-yellow-400 transition-colors">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white hamburger p-2 space-y-1.5">
+                        <div class="w-6 h-0.5 bg-white hamburger-line"></div><div class="w-6 h-0.5 bg-white hamburger-line"></div><div class="w-6 h-0.5 bg-white hamburger-line"></div>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#" onclick="showPage('home-page'); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Home</a>
+                <a href="#" onclick="showPage('menu-page'); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Menu</a>
+                <a href="#" onclick="accessDashboard(); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Dashboard</a>
+                <a href="#" onclick="scrollToContact(); toggleMobileMenu()" class="block py-2 text-center hover:text-yellow-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="home-page" class="page active">
+            <section class="min-h-screen flex items-center justify-center text-white relative overflow-hidden" style="background: linear-gradient(rgba(9,3,87,0.9), rgba(9,3,87,0.9)), url('https://i.imgur.com/6X2p7jD.jpeg'); background-size: cover; background-position: center;"><div class="absolute inset-0 bg-[#090357] opacity-80"></div><div class="text-center px-4 relative z-10"><div class="relative inline-block mb-8">
+                <div class="w-32 h-32 mx-auto rounded-full flex items-center justify-center shadow-2xl border-4 border-white/20 overflow-hidden">
+                    <img src="https://i.postimg.cc/wjD1Y7Tw/499604901-17897783331207267-3577413173246275276-n.jpg" alt="Asanzo Logo" class="w-full h-full object-cover">
+                </div>
+            </div><h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-wider"><span class="gradient-text">ASANZO</span></h1><p class="text-xl md:text-3xl mb-4 text-yellow-200 font-light tracking-wide">NICE FOOD NICE MOOD</p><p class="text-lg md:text-xl mb-12 text-gray-300 font-light italic">Pure Veg Restaurant | A Unit of Narmada Jackson</p><button onclick="showPage('menu-page')" class="group relative px-10 py-4 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black rounded-full text-lg font-semibold hover:scale-105 transition-all duration-300 shadow-2xl">EXPLORE MENU</button></div></section>
+            <section class="py-24" style="background-color: #0a0460;"><div class="max-w-7xl mx-auto px-4"><h2 class="text-5xl md:text-6xl font-bold mb-16 text-center gradient-text">OUR LEGACY</h2><div class="grid md:grid-cols-2 gap-16 items-center"><div class="space-y-8"><h3 class="text-3xl font-bold text-yellow-400">CULINARY EXCELLENCE SINCE 2014</h3><p class="text-lg text-gray-300 leading-relaxed">Founded with a vision to redefine fine dining, Asanzo has been crafting extraordinary culinary experiences for a decade.</p><div class="grid grid-cols-3 gap-6 pt-8 text-center"><div><div class="text-4xl font-bold text-yellow-400">10+</div><div class="text-sm text-gray-400">Years Excellence</div></div><div><div class="text-4xl font-bold text-yellow-400">15K+</div><div class="text-sm text-gray-400">Happy Guests</div></div><div><div class="text-4xl font-bold text-yellow-400">50+</div><div class="text-sm text-gray-400">Menu Items</div></div></div></div><div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+                <img src="https://i.postimg.cc/pXbZf57Q/ey-Jid-WNr-ZXQi-Oi-J1d-GEta-W1h-Z2-Vz-Iiwia2-V5-Ijoic-Gxh-Y2-Vfa-W1n-L3l-CQk-R2-ZE1-BUkt-XTG5-KMGpua-Wxza0-Ei-LCJl-ZGl0cy-I6ey-Jy.webp" alt="Asanzo Dining Experience" class="w-full h-full object-cover">
+            </div></div></div></section>
+            <section class="py-24"><div class="max-w-7xl mx-auto px-4"><h2 class="text-5xl md:text-6xl font-bold mb-16 text-center gradient-text">GOOGLE REVIEWS</h2><div class="grid md:grid-cols-3 gap-8"><div class="p-8 rounded-2xl border border-yellow-400/20" style="background: linear-gradient(135deg, #0a0460, #090357);"><div class="flex items-center mb-4"><div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-black font-bold text-lg mr-4">RS</div><div><p class="font-bold text-white">Rajesh Sharma</p><p class="text-yellow-400 text-sm">Google Reviewer</p></div></div><p class="text-gray-200 italic">"Excellent food quality and taste. The ambiance is perfect for family dining."</p></div><div class="p-8 rounded-2xl border border-yellow-400/20" style="background: linear-gradient(135deg, #0a0460, #090357);"><div class="flex items-center mb-4"><div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-black font-bold text-lg mr-4">PG</div><div><p class="font-bold text-white">Priya Gupta</p><p class="text-yellow-400 text-sm">Google Reviewer</p></div></div><p class="text-gray-200 italic">"Amazing vegetarian restaurant in Jabalpur! The food is delicious and the service is outstanding."</p></div><div class="p-8 rounded-2xl border border-yellow-400/20" style="background: linear-gradient(135deg, #0a0460, #090357);"><div class="flex items-center mb-4"><div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-black font-bold text-lg mr-4">AK</div><div><p class="font-bold text-white">Amit Kumar</p><p class="text-yellow-400 text-sm">Google Reviewer</p></div></div><p class="text-gray-200 italic">"Best pure vegetarian restaurant in the area! Great taste, clean environment, and reasonable prices."</p></div></div></div></section>
+            <section id="contact-section" class="py-20 bg-[#0a0460]"><div class="max-w-6xl mx-auto px-4 text-center"><h2 class="text-4xl font-bold mb-12 gradient-text">Contact Us</h2><div class="grid md:grid-cols-3 gap-8"><div class="bg-gray-800 p-8 rounded-lg"><div class="text-yellow-400 text-4xl mb-4">📍</div><h3 class="text-xl font-bold mb-2">Location</h3><p class="text-gray-300">5W8H+GC7, Wright Town<br>Jabalpur, MP 482002</p></div><div class="bg-gray-800 p-8 rounded-lg"><div class="text-yellow-400 text-4xl mb-4">📞</div><h3 class="text-xl font-bold mb-2">Phone</h3><p class="text-gray-300">088188 03444</p></div><div class="bg-gray-800 p-8 rounded-lg"><div class="text-yellow-400 text-4xl mb-4">🕒</div><h3 class="text-xl font-bold mb-2">Hours</h3><p class="text-gray-300">Mon-Sun<br>11:00 AM - 10:00 PM</p></div></div></div></section>
+        </div>
+
+        <div id="menu-page" class="page pt-20" style="min-height: 100vh;"><div class="max-w-7xl mx-auto px-4 py-8"><h1 class="text-4xl font-bold text-center mb-12 gradient-text">Our Menu</h1><div class="mb-8 flex flex-wrap justify-center gap-2" id="menu-category-buttons"></div><div id="menu-items-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div></div></div>
+        <div id="dashboard-page" class="page pt-20" style="min-height: 100vh;"></div>
+    </main>
+    
+    <footer class="text-center py-8 text-gray-400 text-sm">
+        <p>&copy; 2025 Asanzo Restaurant</p>
+        <button onclick="forceResetData()" class="text-xs text-gray-500 hover:text-red-500 mt-4">Reset Website Data</button>
+    </footer>
+
+    <div id="floating-cart" class="fixed bottom-[-100px] left-1/2 -translate-x-1/2 z-50 transition-all duration-300"><div class="bg-green-600 text-white px-6 py-3 rounded-full shadow-lg flex items-center space-x-4"><span class="font-bold">🛒</span><span id="cart-count">0 items</span><div class="border-l border-white/20 pl-4"><span id="cart-total" class="font-bold">₹0</span></div><button onclick="viewOrderModal()" class="bg-white text-green-600 px-4 py-1.5 rounded-full text-sm font-bold hover:bg-gray-200 transition-colors">View Order</button></div></div>
+    <div id="modal-container" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4"></div>
+
+    <script type="module">
+        // --- THIS FIX MAKES FUNCTIONS PUBLIC FOR HTML ONCLICK ATTRIBUTES ---
+        window.showPage = showPage;
+        window.accessDashboard = accessDashboard;
+        window.scrollToContact = scrollToContact;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.renderMenu = renderMenu;
+        window.updateOrderItem = updateOrderItem;
+        window.viewOrderModal = viewOrderModal;
+        window.closeModal = closeModal;
+        window.placeOrder = placeOrder;
+        window.loginDashboard = loginDashboard;
+        window.logoutDashboard = logoutDashboard;
+        window.showChangePasswordModal = showChangePasswordModal;
+        window.handleChangePassword = handleChangePassword;
+        window.renderDashboard = renderDashboard;
+        window.toggleItemAvailability = toggleItemAvailability;
+        window.showItemModal = showItemModal;
+        window.deleteItem = deleteItem;
+        window.saveItem = saveItem;
+        window.showCategoryModal = showCategoryModal;
+        window.saveCategory = saveCategory;
+        window.completeOrder = completeOrder;
+        window.generateBill = generateBill;
+        window.forceResetData = forceResetData;
+        window.generateOrderHistoryPDF = generateOrderHistoryPDF;
+
+        // --- FIREBASE: IMPORT FIREBASE MODULES ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // --- FIREBASE: CONFIGURATION ---
+        const firebaseConfig = {
+          apiKey: "AIzaSyC8wRzjD2E7WOYc_pIk8jUXvl-wY9Xl9Q0",
+          authDomain: "asanzo-restaurant-website.firebaseapp.com",
+          projectId: "asanzo-restaurant-website",
+          storageBucket: "asanzo-restaurant-website.appspot.com",
+          messagingSenderId: "759678289673",
+          appId: "1:759678289673:web:5c5789bcdb15ed664935d8"
+        };
+
+        // --- FIREBASE: INITIALIZE SERVICES ---
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        // --- REAL-TIME LISTENER FOR ORDERS ---
+function listenToOrders() {
+  const ordersRef = collection(db, "orders"); // Reference to Firestore "orders" collection
+
+  // Listen for any change (add / update / delete)
+  onSnapshot(ordersRef, (snapshot) => {
+    // Convert the snapshot into usable data
+    dashboardData.orders = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    console.log("🔄 Real-time orders update received:", dashboardData.orders);
+
+    // Update the admin dashboard UI when new data arrives
+    if (currentPage === 'dashboard-page') renderDashboard();
+  }, (error) => {
+    console.error("❌ Error in real-time listener:", error);
+  });
+}
+
+        const auth = getAuth(app);
+        const dbRef = doc(db, "menu", "menuData");
+
+        // --- REAL-TIME SYNC ---
+        onSnapshot(dbRef, (docSnap) => {
+         if (docSnap.exists()) {
+    const data = docSnap.data();
+    dashboardData = data.dashboardData || dashboardData;
+    menuData = data.menuData || menuData;
+
+    // Auto-refresh the dashboard or menu if open
+    if (currentPage === 'dashboard-page') renderDashboard();
+    if (currentPage === 'menu-page') renderMenu();
+
+    console.log("🔄 Real-time update received from Firestore");
+  }
+});
+
+
+        // --- GLOBAL STATE & DATA ---
+        let currentPage = 'home-page';
+        let preSelectedTable = null;
+        let currentOrder = [];
+        let dashboardData = {};
+        let menuData = {};
+        let currentUser = null;
+
+        const defaultMenuData = {
+            categories: [ { id: 'soups', name: '🥣 Soups' }, { id: 'sandwiches', name: '🥪 Sandwiches' }, { id: 'burgers', name: '🍔 Burgers' }, { id: 'kathi-rolls', name: '🌯 Kathi Rolls' }, { id: 'pizza', name: '🍕 Pizza' }, { id: 'pasta', name: '🍝 Pasta' }, { id: 'sizzler', name: '🍱 Sizzler' }, { id: 'chaat', name: '🍢 Chaat' }],
+            items: [ { id: 1, category: 'soups', name: 'Veg Manchow Soup', price: 120, badge: 'POPULAR', available: true }, { id: 2, category: 'soups', name: 'Veg Hot n Sour Soup', price: 120, badge: 'SPICY', available: true }, { id: 3, category: 'sandwiches', name: 'Veg Sandwich', price: 130, available: true }, { id: 4, category: 'sandwiches', name: 'Cheese Sandwich', price: 140, available: true }, { id: 5, category: 'sandwiches', name: 'Paneer Tikka Sandwich', price: 150, available: true }, { id: 6, category: 'sandwiches', name: 'Asanzo Sandwich', price: 160, badge: 'SPECIAL', available: true }, { id: 7, category: 'burgers', name: 'Veg Burger', price: 120, available: true }, { id: 8, category: 'burgers', name: 'Veg Cheese Burger', price: 130, available: true }, { id: 9, category: 'burgers', name: 'Asanzo Burger', price: 140, badge: 'SPECIAL', available: true }, { id: 10, category: 'kathi-rolls', name: 'Veg Kathi Roll', price: 130, available: true }, { id: 11, category: 'kathi-rolls', name: 'Paneer Kathi Roll', price: 140, available: true }, { id: 12, category: 'kathi-rolls', name: 'Asanzo Kathi Roll', price: 150, badge: 'SPECIAL', available: true }, { id: 13, category: 'pizza', name: 'Original Margherita', price: 140, available: true }, { id: 14, category: 'pizza', name: 'Fresh Veggie Pizza', price: 170, available: true }, { id: 15, category: 'pizza', name: 'Paneer Tikka Pizza', price: 210, available: true }, { id: 16, category: 'pizza', name: 'Asanzo Special Pizza', price: 240, badge: 'SPECIAL', available: true }, { id: 17, category: 'pasta', name: 'White Sauce Pasta', price: 250, available: true }, { id: 18, category: 'pasta', name: 'Red Sauce Pasta', price: 250, available: true }, { id: 19, category: 'pasta', name: 'Pink Sauce Pasta', price: 250, available: true }, { id: 20, category: 'sizzler', name: 'Veg Sizzler', price: 210, available: true }, { id: 21, category: 'sizzler', name: 'Manchurian Sizzler', price: 270, available: true }, { id: 22, category: 'sizzler', name: 'Chilli Paneer Sizzler', price: 290, available: true }, { id: 23, category: 'chaat', name: 'Pani Puri (6 pcs)', price: 80, available: true }, { id: 24, category: 'chaat', name: 'Sev Puri', price: 100, available: true }, { id: 25, category: 'chaat', name: 'Dahi Puri', price: 100, available: true }, { id: 26, category: 'chaat', name: 'Ragda Pattice', price: 120, available: true }, { id: 27, category: 'chaat', name: 'Samosa Ragda', price: 120, available: true }, { id: 28, category: 'chaat', name: 'Bhel Puri', price: 100, available: true }, { id: 29, category: 'chaat', name: 'Aloo Tikki Chaat', price: 130, available: true }, { id: 30, category: 'chaat', name: 'Dahi Samosa Chaat', price: 140, available: true } ]
+        };
+
+        // --- RENAMED FUNCTION THAT STARTS THE APP ---
+        document.addEventListener('DOMContentLoaded', startApp);
+
+        function startApp() {
+            onAuthStateChanged(auth, user => {
+                currentUser = user;
+                
+                // This guarantees we only load data AFTER checking the user's login status.
+                loadDataFromFirestore().then(() => {
+                    // This logic runs AFTER data is loaded
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const tableParam = urlParams.get('table');
+
+                    if (user) {
+                        // If user is logged in, always show the dashboard
+                        showPage('dashboard-page');
+                    } else if (tableParam) {
+                        // If not logged in, but there's a table param, show menu
+                        preSelectedTable = parseInt(tableParam);
+                        showFloatingMessage(`Welcome to Table ${tableParam}! Your table is pre-selected.`);
+                        showPage('menu-page');
+                    } else {
+                        // Otherwise, show the home page
+                        showPage('home-page');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', e => e.preventDefault()));
+        }
+
+        async function loadDataFromFirestore() {
+            try {
+                const docSnap = await getDoc(dbRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    const sevenDaysAgo = new Date();
+                    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+                    if (data.dashboardData && data.dashboardData.orders) {
+                        data.dashboardData.orders = data.dashboardData.orders.filter(order => new Date(order.timestamp) >= sevenDaysAgo);
+                    }
+                    dashboardData = data.dashboardData || { orders: [], tables: Array.from({length: 12}, (_, i) => ({ number: i + 1, status: 'available', orderId: null })) };
+                    menuData = data.menuData || JSON.parse(JSON.stringify(defaultMenuData));
+                } else {
+                    await resetToDefaultData();
+                }
+            } catch (error) {
+                console.error("Error loading data from Firestore:", error);
+                showFloatingMessage("Could not load data from the cloud.", true);
+                await resetToDefaultData();
+            }
+        }
+
+        let saveTimeout;
+
+async function saveDataToFirestore() {
+  // cancel any previous save in progress
+  clearTimeout(saveTimeout);
+
+  // wait 500ms after the last change before saving
+  saveTimeout = setTimeout(async () => {
+    try {
+      await setDoc(dbRef, { dashboardData, menuData }, { merge: true });
+      console.log("✅ Data synced to Firestore");
+    } catch (error) {
+      console.error("❌ Error saving data:", error);
+      showFloatingMessage("Error saving data to the cloud.", true);
+    }
+  }, 500);
+}
+
+
+        async function forceResetData() {
+            if (confirm("Are you sure you want to reset all website data? This cannot be undone.")) {
+                await resetToDefaultData();
+                location.reload();
+            }
+        }
+
+        async function resetToDefaultData() {
+            dashboardData = { orders: [], tables: Array.from({length: 12}, (_, i) => ({ number: i + 1, status: 'available', orderId: null })) };
+            menuData = JSON.parse(JSON.stringify(defaultMenuData));
+            await saveDataToFirestore();
+        }
+
+        function accessDashboard() {
+            if (currentUser) {
+                showPage('dashboard-page');
+            } else {
+                showModal(`<div class="bg-[#090357] rounded-lg shadow-xl p-6 w-full max-w-sm text-white border border-yellow-500/50">
+                    <h2 class="text-2xl font-bold mb-4 text-center gradient-text">Dashboard Access</h2>
+                    <form onsubmit="loginDashboard(event)" class="space-y-4">
+                        <input type="email" id="dashboard-email" placeholder="Enter email" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600 text-center">
+                        <input type="password" id="dashboard-password" placeholder="Enter password" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600 text-center">
+                        <button type="submit" class="w-full bg-yellow-500 text-black font-bold py-2 rounded-lg hover:bg-yellow-600">Enter</button>
+                    </form>
+                </div>`);
+            }
+        }
+
+        async function loginDashboard(event) {
+            event.preventDefault();
+            const email = document.getElementById('dashboard-email').value;
+            const password = document.getElementById('dashboard-password').value;
+            try {
+               await signInWithEmailAndPassword(auth, email, password);
+closeModal();
+
+// Start listening to Firestore updates for orders
+listenToOrders();
+
+// The rest of your code will handle showing the dashboard
+
+                // onAuthStateChanged will handle showing the dashboard
+            } catch (error) {
+                console.error("Login failed:", error);
+                showFloatingMessage('Incorrect email or password!', true);
+            }
+        }
+
+        async function logoutDashboard() {
+            await signOut(auth);
+            showPage('home-page');
+            showFloatingMessage('You have been logged out.');
+        }
+
+        function showChangePasswordModal() {
+            showModal(`<div class="bg-[#090357] rounded-lg shadow-xl p-6 w-full max-w-sm text-white border border-yellow-500/50">
+                <h2 class="text-2xl font-bold mb-4 text-center gradient-text">Change Password</h2>
+                <form onsubmit="handleChangePassword(event)" class="space-y-4">
+                    <input type="password" id="new-password" placeholder="New Password" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600">
+                    <input type="password" id="confirm-password" placeholder="Confirm New Password" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600">
+                    <div class="flex space-x-3">
+                        <button type="button" onclick="closeModal()" class="w-full bg-gray-600 py-2 rounded-lg hover:bg-gray-700">Cancel</button>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-2 rounded-lg hover:bg-blue-700">Update</button>
+                    </div>
+                </form>
+            </div>`);
+        }
+
+        async function handleChangePassword(event) {
+            event.preventDefault();
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-password').value;
+            if (newPass.length < 6) { showFloatingMessage('New password must be at least 6 characters long!', true); return; }
+            if (newPass !== confirmPass) { showFloatingMessage('New passwords do not match!', true); return; }
+            try {
+                if (currentUser) {
+                    await updatePassword(currentUser, newPass);
+                    closeModal();
+                    showFloatingMessage('Password updated! You have been logged out for security.');
+                    logoutDashboard();
+                }
+            } catch (error) {
+                console.error("Password update failed:", error);
+                showFloatingMessage('Password update failed. Please log out and log back in to try again.', true);
+            }
+        }
+
+       // --- PLACE ORDER FUNCTION (SECURE VERSION) ---
+async function placeOrder() {
+    const tableEl = document.getElementById('selected-table');
+    if (!tableEl || !tableEl.value) {
+        showFloatingMessage('Please select a table number!', true);
+        return;
+    }
+
+    const tableNumber = parseInt(tableEl.value);
+    const total = currentOrder.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const newOrder = {
+        id: Date.now(),
+        tableNumber,
+        items: [...currentOrder],
+        total,
+        timestamp: new Date().toISOString(),
+        status: 'active'
+    };
+
+    // Update local dashboardData for admin view (optional)
+    dashboardData.orders.push(newOrder);
+    const tableIndex = dashboardData.tables.findIndex(t => t.number === tableNumber);
+    if (tableIndex !== -1) {
+        dashboardData.tables[tableIndex].status = 'occupied';
+        dashboardData.tables[tableIndex].orderId = newOrder.id;
+    }
+
+    // ✅ Save the order to Firestore safely (customers allowed)
+    try {
+        await addDoc(collection(db, "orders"), newOrder);
+        console.log("✅ Order saved to Firestore (orders collection)");
+        showFloatingMessage(`Order for Table ${tableNumber} placed successfully!`);
+    } catch (error) {
+        console.error("❌ Error saving order:", error);
+        showFloatingMessage("Failed to place order! Please try again.", true);
+        return;
+    }
+
+    // Clear cart and refresh UI
+    currentOrder = [];
+    updateCartDisplay();
+    closeModal();
+    if (currentPage === 'menu-page') renderMenu();
+}
+
+        async function generateBill(orderId) {
+            const { jsPDF } = window.jspdf;
+            const order = dashboardData.orders.find(o => o.id === orderId);
+            if (!order) { 
+                showFloatingMessage('Order not found!', true);
+                return; 
+            }
+            const doc = new jsPDF();
+            doc.setFontSize(22); doc.setFont('helvetica', 'bold'); doc.text('ASANZO - Pure Veg Restaurant', 105, 20, { align: 'center' });
+            doc.setFontSize(12); doc.setFont('helvetica', 'normal');
+            doc.text(`Bill for Order #${order.id.toString().slice(-4)}`, 20, 40); doc.text(`Table Number: ${order.tableNumber}`, 20, 46); doc.text(`Date: ${new Date(order.timestamp).toLocaleString()}`, 20, 52);
+            let y = 70;
+            doc.setFont('helvetica', 'bold'); doc.text('Item', 20, y); doc.text('Qty', 120, y); doc.text('Price', 150, y); doc.text('Total', 180, y); doc.line(20, y + 2, 190, y + 2); y += 10;
+            doc.setFont('helvetica', 'normal');
+            order.items.forEach(item => { doc.text(item.name, 20, y); doc.text(item.quantity.toString(), 120, y); doc.text(`₹${item.price}`, 150, y); doc.text(`₹${item.price * item.quantity}`, 180, y); y += 7; });
+            const subtotal = order.total, cgst = subtotal * 0.025, sgst = subtotal * 0.025, grandTotal = subtotal + cgst + sgst;
+            y += 5; doc.line(120, y, 190, y); y += 7;
+            doc.setFont('helvetica', 'bold'); doc.text(`Subtotal:`, 120, y); doc.text(`₹${subtotal.toFixed(2)}`, 180, y); y += 7;
+            doc.setFont('helvetica', 'normal'); doc.text(`CGST (2.5%):`, 120, y); doc.text(`₹${cgst.toFixed(2)}`, 180, y); y += 7; doc.text(`SGST (2.5%):`, 120, y); doc.text(`₹${sgst.toFixed(2)}`, 180, y); y += 7;
+            doc.setFont('helvetica', 'bold'); doc.text(`Grand Total:`, 120, y); doc.text(`₹${grandTotal.toFixed(2)}`, 180, y);
+            doc.setFontSize(10); doc.text("Thank you for dining with us!", 105, y + 20, { align: 'center' });
+            doc.save(`ASANZO-Bill-${order.id}.pdf`);
+        }
+
+        async function generateOrderHistoryPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const allOrders = [...(dashboardData.orders || [])].reverse();
+            doc.setFontSize(22); doc.setFont('helvetica', 'bold'); doc.text('ASANZO - Order History', 105, 20, { align: 'center' });
+            let y = 40; const pageHeight = doc.internal.pageSize.height;
+            allOrders.forEach(order => {
+                if (y > pageHeight - 40) { doc.addPage(); y = 20; }
+                doc.setFontSize(14); doc.setFont('helvetica', 'bold'); doc.text(`Order #${order.id.toString().slice(-4)}`, 20, y);
+                doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+                doc.text(`Date: ${new Date(order.timestamp).toLocaleString()}`, 20, y + 6);
+                doc.text(`Table: ${order.tableNumber}`, 90, y + 6);
+                doc.text(`Status: ${order.status}`, 120, y + 6);
+                doc.text(`Total: ₹${order.total}`, 160, y + 6);
+                const items = order.items.map(i => `${i.name} (x${i.quantity})`).join(', ');
+                const splitItems = doc.splitTextToSize(`Items: ${items}`, 170);
+                doc.text(splitItems, 20, y + 12);
+                y += 12 + (splitItems.length * 5); doc.line(20, y, 190, y); y += 10;
+            });
+            doc.save(`ASANZO-Order-History-${new Date().toISOString().slice(0,10)}.pdf`);
+            showFloatingMessage('Order history PDF downloaded!');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            currentPage = pageId;
+            window.scrollTo(0, 0);
+            document.getElementById('back-button').classList.toggle('hidden', pageId === 'home-page' || pageId === 'dashboard-page');
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-yellow-400');
+                if(link.getAttribute('onclick').includes(pageId)) link.classList.add('text-yellow-400');
+            });
+            if (pageId === 'menu-page') renderMenu();
+            if (pageId === 'dashboard-page') renderDashboard();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            document.querySelector('.hamburger').classList.toggle('open');
+        }
+
+        function scrollToContact() {
+            showPage('home-page');
+            setTimeout(() => document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' }), 100);
+        }
+
+        function showFloatingMessage(message, isError = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-20 left-1/2 -translate-x-1/2 ${isError ? 'bg-red-500' : 'bg-green-500'} text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300`;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(messageDiv), 300);
+            }, 3000);
+        }
+
+        function renderMenu(filterCategory = null) {
+            if (!menuData.categories) { return; }
+            const categoryContainer = document.getElementById('menu-category-buttons');
+            const itemsGrid = document.getElementById('menu-items-grid');
+            categoryContainer.innerHTML = (menuData.categories || []).map(cat => `<button onclick="renderMenu('${cat.id}')" class="${filterCategory === cat.id ? 'bg-yellow-600 text-black' : 'bg-[#0a0460] text-white'} px-4 py-2 rounded-full hover:bg-yellow-700 hover:text-black transition-colors text-sm font-semibold">${cat.name}</button>`).join('');
+            
+            const itemsToRender = (filterCategory ? (menuData.items || []).filter(item => item.category === filterCategory) : (menuData.items || [])).filter(item => item.available);
+            itemsGrid.innerHTML = itemsToRender.map(item => {
+                const itemInCart = currentOrder.find(orderItem => orderItem.id === item.id);
+                const quantity = itemInCart ? itemInCart.quantity : 0;
+                let badgeHTML = '';
+                if (item.badge) {
+                    const badgeColor = item.badge === 'SPECIAL' ? 'bg-purple-500' : item.badge === 'POPULAR' ? 'bg-yellow-500' : 'bg-red-500';
+                    badgeHTML = `<div class="absolute top-3 right-3 text-xs ${badgeColor} text-white px-2 py-0.5 rounded-full font-bold">${item.badge}</div>`;
+                }
+                return `
+                    <div class="bg-[#0a0460] rounded-lg shadow-lg p-4 flex flex-col justify-between relative transition-transform hover:scale-105">
+                        ${badgeHTML}
+                        <div><h3 class="text-xl font-bold text-yellow-400">${item.name}</h3><p class="text-gray-300 text-sm my-2">Item from the ${item.category} section.</p></div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-white">₹${item.price}</span>
+                            <div class="flex items-center space-x-2"><button onclick="updateOrderItem(${item.id}, -1)" class="w-8 h-8 bg-gray-700 rounded-full text-lg font-bold hover:bg-gray-600">-</button><span id="qty-${item.id}" class="w-8 text-center font-bold text-xl">${quantity}</span><button onclick="updateOrderItem(${item.id}, 1)" class="w-8 h-8 bg-yellow-500 text-black rounded-full text-lg font-bold hover:bg-yellow-600">+</button></div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function updateOrderItem(itemId, change) {
+            const itemData = (menuData.items || []).find(i => i.id === itemId);
+            if (!itemData) return;
+            let itemInCart = currentOrder.find(i => i.id === itemId);
+            if (itemInCart) {
+                itemInCart.quantity += change;
+                if (itemInCart.quantity <= 0) currentOrder = currentOrder.filter(i => i.id !== itemId);
+            } else if (change > 0) {
+                currentOrder.push({ ...itemData, quantity: 1 });
+            }
+            const qtyElement = document.getElementById(`qty-${itemId}`);
+            if(qtyElement) {
+                const updatedItem = currentOrder.find(i => i.id === itemId);
+                qtyElement.textContent = updatedItem ? updatedItem.quantity : 0;
+            }
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartElement = document.getElementById('floating-cart');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            if (currentOrder.length === 0) {
+                cartElement.classList.remove('bottom-5'); cartElement.classList.add('bottom-[-100px]'); return;
+            }
+            cartElement.classList.add('bottom-5'); cartElement.classList.remove('bottom-[-100px]');
+            const totalItems = currentOrder.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartCount.textContent = `${totalItems} item${totalItems > 1 ? 's' : ''}`;
+            cartTotal.textContent = `₹${totalPrice}`;
+        }
+
+        function viewOrderModal() {
+            const total = currentOrder.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            let tableSelectionHTML = preSelectedTable ? `<div class="p-3 bg-green-800 rounded-lg text-center"><p class="font-semibold">Order for Table ${preSelectedTable}</p><input type="hidden" id="selected-table" value="${preSelectedTable}"></div>` : `<label for="selected-table" class="block mb-2 font-semibold">Choose Your Table:</label><select id="selected-table" class="w-full p-2 rounded bg-[#0a0460] border border-gray-600"><option value="">Select a table...</option>${Array.from({length: 12}, (_, i) => `<option value="${i+1}">Table ${i+1}</option>`).join('')}</select>`;
+            showModal(`<div class="bg-[#090357] rounded-lg shadow-xl p-6 w-full max-w-md text-white border border-yellow-500/50"><h2 class="text-2xl font-bold mb-4 gradient-text">Your Order Summary</h2><div class="space-y-2 max-h-60 overflow-y-auto pr-2">${currentOrder.map(item => `<div class="flex justify-between items-center"><span>${item.name} (x${item.quantity})</span><span class="font-semibold">₹${item.price * item.quantity}</span></div>`).join('')}</div><div class="border-t border-gray-600 my-4"></div><div class="flex justify-between text-xl font-bold mb-4"><span>Total:</span><span class="text-yellow-400">₹${total}</span></div><div class="mb-4">${tableSelectionHTML}</div><div class="flex space-x-3"><button onclick="closeModal()" class="w-full bg-gray-600 py-2 rounded-lg hover:bg-gray-700">Back to Menu</button><button onclick="placeOrder()" class="w-full bg-yellow-500 text-black font-bold py-2 rounded-lg hover:bg-yellow-600">Place Order</button></div></div>`);
+        }
+
+        const modalContainer = document.getElementById('modal-container');
+        function showModal(content) { modalContainer.innerHTML = content; modalContainer.classList.remove('hidden'); modalContainer.classList.add('flex'); }
+        function closeModal() { modalContainer.classList.add('hidden'); modalContainer.classList.remove('flex'); modalContainer.innerHTML = ''; }
+        modalContainer.addEventListener('click', e => { if (e.target === modalContainer) closeModal(); });
+
+        function renderDashboard(activeTab = 'overview') {
+            const dashboardContainer = document.getElementById('dashboard-page');
+            dashboardContainer.innerHTML = `
+                <div class="max-w-7xl mx-auto px-4 py-8">
+                    <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+                        <h1 class="text-4xl font-bold gradient-text">Restaurant Dashboard</h1>
+                        <div class="flex gap-2">
+                            <button onclick="showChangePasswordModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">🔑 Change Password</button>
+                            <button onclick="logoutDashboard()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">🚪 Sign Out</button>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2 border-b border-yellow-500/30 mb-8 overflow-x-auto">
+                        <button onclick="renderDashboard('overview')" class="py-2 px-4 whitespace-nowrap ${activeTab === 'overview' ? 'bg-yellow-500/20 text-yellow-400' : 'text-gray-400'} rounded-t-lg">📊 Overview</button>
+                        <button onclick="renderDashboard('items')" class="py-2 px-4 whitespace-nowrap ${activeTab === 'items' ? 'bg-yellow-500/20 text-yellow-400' : 'text-gray-400'} rounded-t-lg">🍽️ Items</button>
+                        <button onclick="renderDashboard('orders')" class="py-2 px-4 whitespace-nowrap ${activeTab === 'orders' ? 'bg-yellow-500/20 text-yellow-400' : 'text-gray-400'} rounded-t-lg">📋 Orders</button>
+                    </div>
+                    <div id="dashboard-tab-content"></div>
+                </div>
+            `;
+            const tabContent = document.getElementById('dashboard-tab-content');
+            if (activeTab === 'overview') renderOverviewDashboard(tabContent);
+            if (activeTab === 'items') renderItemsDashboard(tabContent);
+            if (activeTab === 'orders') renderOrdersDashboard(tabContent);
+        }
+
+        function renderOverviewDashboard(container) {
+            const stats = calculateStats();
+            container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"><div class="bg-[#0a0460] p-6 rounded-lg border border-blue-500/50"><p class="text-sm text-blue-300">Today's Orders</p><p class="text-3xl font-bold">${stats.todayOrders}</p></div><div class="bg-[#0a0460] p-6 rounded-lg border border-green-500/50"><p class="text-sm text-green-300">Today's Revenue</p><p class="text-3xl font-bold">₹${stats.todayRevenue}</p></div><div class="bg-[#0a0460] p-6 rounded-lg border border-purple-500/50"><p class="text-sm text-purple-300">Active Tables</p><p class="text-3xl font-bold">${stats.activeTables}/12</p></div><div class="bg-[#0a0460] p-6 rounded-lg border border-orange-500/50"><p class="text-sm text-orange-300">Avg. Order Value</p><p class="text-3xl font-bold">₹${stats.avgOrderValue}</p></div></div><div class="grid lg:grid-cols-2 gap-8"><div class="bg-[#0a0460] p-6 rounded-lg"><h2 class="text-2xl font-bold mb-4 text-yellow-400">Table Status</h2><div class="grid grid-cols-3 sm:grid-cols-4 gap-4">${(dashboardData.tables || []).map(table => `<div class="p-4 border rounded-lg text-center ${table.status === 'occupied' ? 'bg-red-500/20 border-red-500' : 'bg-green-500/20 border-green-500'}"><p class="font-bold">Table ${table.number}</p><p class="text-sm capitalize">${table.status}</p></div>`).join('')}</div></div><div class="bg-[#0a0460] p-6 rounded-lg"><h2 class="text-2xl font-bold mb-4 text-yellow-400">Recent Orders</h2><div class="space-y-4">${[...(dashboardData.orders || [])].reverse().slice(0, 5).map(order => `<div class="bg-[#090357] p-3 rounded-lg flex justify-between items-center"><div><p class="font-semibold">Table ${order.tableNumber} - Order #${order.id.toString().slice(-4)}</p><p class="text-sm text-gray-400">${order.items.length} items</p></div><div class="text-lg font-bold">₹${order.total}</div></div>`).join('') || '<p>No orders yet.</p>'}</div></div></div>`;
+        }
+
+        function renderItemsDashboard(container) {
+            container.innerHTML = `<div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold text-yellow-400">Manage Menu</h2><div class="flex gap-2"><button onclick="showCategoryModal()" class="bg-indigo-600 px-4 py-2 rounded-lg text-sm font-semibold">📁 Add Category</button><button onclick="showItemModal()" class="bg-green-600 px-4 py-2 rounded-lg text-sm font-semibold">➕ Add New Item</button></div></div><div class="bg-[#0a0460] p-4 rounded-lg space-y-4">${(menuData.items || []).map(item => `<div class="bg-[#090357] p-3 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4"><div class="flex-grow"><p class="font-bold text-lg ${!item.available ? 'text-gray-500 line-through' : ''}">${item.name}</p><p class="text-sm text-gray-400">Category: ${( (menuData.categories || []).find(c=>c.id===item.category) || {}).name || 'N/A'}</p><p class="text-yellow-400 font-semibold">₹${item.price}</p></div><div class="flex items-center gap-2 flex-shrink-0"><button onclick="toggleItemAvailability(${item.id})" class="text-xs font-bold ${item.available ? 'bg-gray-600 hover:bg-gray-700' : 'bg-yellow-600 text-black hover:bg-yellow-700'} px-3 py-1 rounded-lg transition-colors">${item.available ? 'Disable' : 'Enable'}</button><button onclick="showItemModal(${item.id})" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-lg text-xs font-bold">Edit</button><button onclick="deleteItem(${item.id})" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded-lg text-xs font-bold">Delete</button></div></div>`).join('')}</div>`;
+        }
+
+        function renderOrdersDashboard(container) {
+            const allOrders = [...(dashboardData.orders || [])].reverse();
+            container.innerHTML = `<div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold text-yellow-400">Order History</h2><button onclick="generateOrderHistoryPDF()" class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 2a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2H4zm6 12a1 1 0 110-2h.01a1 1 0 110 2H10zm0-4a1 1 0 110-2h.01a1 1 0 110 2H10zM8 8a1 1 0 100-2h.01a1 1 0 100 2H8zM7 4a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1z" clip-rule="evenodd" fill-rule="evenodd"></path></svg> Download History (PDF)</button></div><div class="space-y-4">${allOrders.length === 0 ? '<p>No orders in history.</p>' : allOrders.map(order => `<div class="bg-[#0a0460] p-4 rounded-lg"><div class="flex justify-between items-center"><div><p class="font-semibold">Order #${order.id.toString().slice(-4)} for Table ${order.tableNumber}</p><p class="text-sm text-gray-400">${new Date(order.timestamp).toLocaleString()}</p></div><div class="text-lg font-bold">₹${order.total}</div></div><div class="text-sm mt-2 text-gray-300">${order.items.map(i => `${i.name} (x${i.quantity})`).join(', ')}</div>${order.status === 'active' ? `<button onclick="completeOrder(${order.id})" class="mt-2 bg-green-600 text-white px-3 py-1 text-sm rounded-lg">Complete Order</button>` : `<p class="mt-2 text-green-400 font-semibold">Completed</p>`}<button onclick="generateBill(${order.id})" class="mt-2 ml-2 bg-blue-600 text-white px-3 py-1 text-sm rounded-lg">Generate Bill</button></div>`).join('')}</div>`;
+        }
+
+        function showItemModal(itemId = null) {
+            const item = itemId ? (menuData.items || []).find(i => i.id === itemId) : null;
+            const categoryOptions = (menuData.categories || []).map(c => `<option value="${c.id}" ${item && item.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('');
+            showModal(`<div class="bg-[#090357] rounded-lg shadow-xl p-6 w-full max-w-md text-white border border-yellow-500/50"><h2 class="text-2xl font-bold mb-4 gradient-text">${item ? 'Edit' : 'Add'} Item</h2><form onsubmit="saveItem(event, ${itemId || 'null'})" class="space-y-4"><input type="text" name="name" placeholder="Item Name" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600" value="${item ? item.name : ''}"><input type="number" name="price" placeholder="Price" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600" value="${item ? item.price : ''}"><select name="category" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600">${categoryOptions}</select><input type="text" name="badge" placeholder="Badge (e.g., SPECIAL)" class="w-full p-2 rounded bg-[#0a0460] border border-gray-600" value="${item && item.badge ? item.badge : ''}"><div class="flex space-x-3"><button type="button" onclick="closeModal()" class="w-full bg-gray-600 py-2 rounded-lg hover:bg-gray-700">Cancel</button><button type="submit" class="w-full bg-green-600 text-white font-bold py-2 rounded-lg hover:bg-green-700">Save Item</button></div></form></div>`);
+        }
+
+        async function saveItem(event, itemId) {
+            event.preventDefault();
+            const form = event.target;
+            const newItemData = { name: form.name.value, price: parseInt(form.price.value), category: form.category.value, badge: form.badge.value || null };
+            if (itemId) {
+                const itemIndex = menuData.items.findIndex(i => i.id === itemId);
+                if(itemIndex > -1) {
+                    menuData.items[itemIndex] = { ...menuData.items[itemIndex], ...newItemData };
+                }
+            } else {
+                newItemData.id = Date.now();
+                newItemData.available = true;
+                menuData.items.push(newItemData);
+            }
+            await saveDataToFirestore();
+            closeModal();
+            renderDashboard('items');
+            showFloatingMessage('Menu item saved successfully!');
+        }
+
+        async function deleteItem(itemId) {
+            if (confirm("Are you sure you want to delete this item?")) {
+                menuData.items = (menuData.items || []).filter(i => i.id !== itemId);
+                await saveDataToFirestore();
+                renderDashboard('items');
+            }
+        }
+        async function toggleItemAvailability(itemId) {
+            const item = (menuData.items || []).find(i => i.id === itemId);
+            if (item) {
+                item.available = !item.available;
+                await saveDataToFirestore();
+                renderDashboard('items');
+            }
+        }
+
+        function showCategoryModal() {
+            showModal(`<div class="bg-[#090357] rounded-lg shadow-xl p-6 w-full max-w-sm text-white border border-yellow-500/50"><h2 class="text-2xl font-bold mb-4 gradient-text">Add Category</h2><form onsubmit="saveCategory(event)" class="space-y-4"><input type="text" name="id" placeholder="Category ID (e.g., starters)" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600"><input type="text" name="name" placeholder="Category Name (e.g., 🥗 Starters)" required class="w-full p-2 rounded bg-[#0a0460] border border-gray-600"><div class="flex space-x-3"><button type="button" onclick="closeModal()" class="w-full bg-gray-600 py-2 rounded-lg hover:bg-gray-700">Cancel</button><button type="submit" class="w-full bg-green-600 text-white font-bold py-2 rounded-lg hover:bg-green-700">Save Category</button></div></form></div>`);
+        }
+
+        async function saveCategory(event) {
+            event.preventDefault();
+            const form = event.target;
+            const newCategory = { id: form.id.value.toLowerCase().replace(/\s+/g, '-'), name: form.name.value };
+            if ((menuData.categories || []).some(c => c.id === newCategory.id)) {
+                showFloatingMessage('Category ID already exists!', true); return;
+            }
+            menuData.categories.push(newCategory);
+            await saveDataToFirestore();
+            closeModal();
+            renderDashboard('items');
+        }
+
+        function calculateStats() {
+            const today = new Date().toDateString();
+            const todaysOrders = (dashboardData.orders || []).filter(o => new Date(o.timestamp).toDateString() === today);
+            const todayRevenue = todaysOrders.reduce((sum, o) => sum + o.total, 0);
+            const activeTables = (dashboardData.tables || []).filter(t => t.status === 'occupied').length;
+            return { todayOrders: todaysOrders.length, todayRevenue, activeTables, avgOrderValue: todaysOrders.length > 0 ? Math.round(todayRevenue / todaysOrders.length) : 0 };
+        }
+
+        async function completeOrder(orderId) {
+            const order = (dashboardData.orders || []).find(o => o.id === orderId);
+            if (order) {
+                order.status = 'completed';
+                const table = (dashboardData.tables || []).find(t => t.number === order.tableNumber);
+                if (table) { table.status = 'available'; table.orderId = null; }
+                await saveDataToFirestore();
+                renderDashboard('orders');
+            }
+        }
+    </script>
+</body>
+</html>
